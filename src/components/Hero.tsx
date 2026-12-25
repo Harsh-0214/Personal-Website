@@ -1,6 +1,7 @@
 import { useCallback } from 'react'
 import { motion } from 'framer-motion'
 import { personal, stats } from '../data/resume'
+import resumePdf from '../assets/Harsh_Tamakuwala_Resume.pdf'
 
 /* Staggered entrance variant */
 const fadeUp = (delay = 0) => ({
@@ -91,6 +92,14 @@ export default function Hero() {
           >
             View Projects
           </button>
+          <a
+            href={resumePdf}
+            download="Harsh_Tamakuwala_Resume.pdf"
+            className="font-sans text-[0.82rem] font-medium px-7 py-3.5 border border-line text-ink hover:border-rust hover:text-rust transition-colors duration-200 rounded-sm"
+            data-cursor
+          >
+            Download Resume
+          </a>
           <button
             onClick={() => document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' })}
             className="font-sans text-[0.82rem] text-mid hover:text-rust transition-colors flex items-center gap-2 group"

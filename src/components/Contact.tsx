@@ -66,8 +66,8 @@ export default function Contact() {
               <span className="block text-stroke-warm not-italic">together.</span>
             </h3>
             <p className="font-sans text-[0.9rem] text-mid leading-relaxed max-w-xs">
-              Open to new-grad roles and internships in backend engineering, cloud infrastructure,
-              and IoT systems — starting April 2026.
+              Open to software engineering roles in Canada and the US, especially in backend, cloud
+              and automation.
             </p>
 
             {/* Decorative squiggle */}
@@ -119,10 +119,10 @@ export default function Contact() {
         >
           <div className="w-2 h-2 rounded-full bg-rust mt-2 flex-shrink-0 animate-gentle-pulse" />
           <p className="font-sans text-[0.84rem] text-mid leading-relaxed">
-            Currently available for full-time roles starting{' '}
-            <strong className="font-semibold text-ink">April 2026</strong>.
-            If you're building something that operates at real scale — infrastructure, IoT,
-            backend services — I want to hear about it.<Asterisk />
+            Currently available for{' '}
+            <strong className="font-semibold text-ink">full-time roles</strong>.
+            If you're building backend services, cloud infrastructure or automation, I want to
+            hear about it.<Asterisk />
           </p>
         </motion.div>
 

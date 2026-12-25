@@ -48,7 +48,7 @@ export default function Skills() {
     : skills[activeCategory] ?? []
 
   return (
-    <section id="skills" className="bg-bg">
+    <section id="skills" className="bg-bg scroll-mt-24">
       <div ref={ref} className="max-w-6xl mx-auto px-6 sm:px-8 md:px-14 pb-4">
         <motion.div
           initial={{ opacity: 0, y: 24 }}

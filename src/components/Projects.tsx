@@ -1,11 +1,11 @@
 import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
-import { projects } from '../data/resume'
+import { mainProjects, websites, repoGroups, GITHUB, type Project } from '../data/projects'
 import { techIconMap } from '../data/techIcons'
 import { SectionHead } from './About'
 
 /* Rest-state tilts per card — physical, like cards fanned on a table */
-const CARD_TILTS = [-1.4, 0.9, -0.6]
+const CARD_TILTS = [-0.8, 0.6, -0.5, 0.7, -0.6]
 
 function TechIcon({ name }: { name: string }) {
   const Icon = techIconMap[name]
@@ -13,7 +13,7 @@ function TechIcon({ name }: { name: string }) {
   return <Icon className="w-3 h-3 flex-shrink-0 opacity-70" />
 }
 
-function ProjectCard({ project, tilt }: { project: typeof projects[0]; tilt: number }) {
+function ProjectCard({ project, tilt }: { project: Project; tilt: number }) {
   return (
     <motion.div
       animate={{ rotate: tilt, y: 0 }}
@@ -23,12 +23,9 @@ function ProjectCard({ project, tilt }: { project: typeof projects[0]; tilt: num
       className="bg-surface border border-line flex flex-col p-7 md:p-8 h-full group rounded-sm"
       style={{ boxShadow: '0 2px 12px rgb(var(--c-ink) / 0.04)' }}
     >
-      {/* Card top: id + year */}
-      <div className="flex items-center justify-between mb-6">
-        <span className="font-sans text-[0.6rem] uppercase tracking-[0.2em] text-dim">
-          Project {project.id}
-        </span>
-        <span className="font-display italic text-dim text-sm">{project.year}</span>
+      {/* Screenshot */}
+      <div className="border border-line-faint overflow-hidden rounded-sm mb-6">
+        <img src={project.image} alt={`${project.title} preview`} loading="lazy" className="w-full aspect-[16/10] object-cover object-top" />
       </div>
 
       {/* Title */}
@@ -37,12 +34,27 @@ function ProjectCard({ project, tilt }: { project: typeof projects[0]; tilt: num
         style={{ fontSize: 'clamp(1.15rem, 2.2vw, 1.4rem)' }}
       >
         {project.title}
+        {project.tag && (
+          <span className="inline-block align-middle font-sans text-[0.62rem] uppercase tracking-[0.12em] text-rust border border-rust/30 px-2 py-0.5 ml-3 rounded-sm">
+            {project.tag}
+          </span>
+        )}
       </h3>
 
       {/* Description */}
-      <p className="font-sans text-[0.84rem] text-mid leading-[1.75] flex-1 mb-6">
+      <p className="font-sans text-[0.84rem] text-mid leading-[1.75] mb-4">
         {project.description}
       </p>
+
+      {/* Key points */}
+      <ul className="flex-1 space-y-2 mb-6">
+        {project.points.map(point => (
+          <li key={point} className="flex gap-3 font-sans text-[0.8rem] text-mid leading-relaxed">
+            <span className="text-rust flex-shrink-0 select-none font-display italic">—</span>
+            {point}
+          </li>
+        ))}
+      </ul>
 
       {/* Stack chips */}
       <div className="flex flex-wrap gap-1.5 mb-6">
@@ -57,16 +69,8 @@ function ProjectCard({ project, tilt }: { project: typeof projects[0]; tilt: num
         ))}
       </div>
 
-      {/* Highlight */}
-      <div className="flex items-center gap-2.5 py-3.5 border-t border-line-faint mb-5">
-        <svg className="w-3 h-3 text-rust flex-shrink-0" viewBox="0 0 12 12" fill="currentColor">
-          <path d="M6 1l1.5 3 3.3.5-2.4 2.3.6 3.2L6 8.5 3 10l.6-3.2L1.2 4.5 4.5 4z"/>
-        </svg>
-        <span className="font-display italic text-[0.88rem] text-rust">{project.highlight}</span>
-      </div>
-
       {/* Links */}
-      <div className="flex gap-5">
+      <div className="flex gap-5 border-t border-line-faint pt-5">
         <a
           href={project.github}
           target="_blank"
@@ -87,11 +91,19 @@ function ProjectCard({ project, tilt }: { project: typeof projects[0]; tilt: num
             className="font-sans text-[0.72rem] text-dim hover:text-rust transition-colors flex items-center gap-1.5 underline-grow"
             data-cursor
           >
-            Live Demo →
+            {project.demoLabel ?? 'Live Demo'} →
           </a>
         )}
       </div>
     </motion.div>
+  )
+}
+
+function SubHead({ title }: { title: string }) {
+  return (
+    <h3 className="font-display text-ink leading-none mb-5" style={{ fontSize: 'clamp(1.8rem, 3.5vw, 2.6rem)' }}>
+      {title}
+    </h3>
   )
 }
 
@@ -111,10 +123,10 @@ export default function Projects() {
         </motion.div>
 
         {/* Card grid — staggered entrance, each card at a different rest tilt */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
-          {projects.map((p, i) => (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+          {mainProjects.map((p, i) => (
             <motion.div
-              key={p.id}
+              key={p.title}
               initial={{ opacity: 0, y: 32 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: i * 0.14 + 0.15, duration: 0.8, ease: [0.25, 1, 0.5, 1] }}
@@ -133,6 +145,56 @@ export default function Projects() {
         >
           Hover a card to straighten it — like picking it up off a table.
         </motion.p>
+
+        {/* Websites */}
+        <div className="mt-20 md:mt-28">
+          <SubHead title="Websites" />
+          <p className="font-sans text-[0.9rem] text-mid leading-relaxed mb-8 max-w-lg">
+            Built through{' '}
+            <a href="https://www.striveweb.ca/" target="_blank" rel="noopener noreferrer" className="text-ink hover:text-rust underline underline-offset-4 decoration-rust/50" data-cursor>Strive Web Design</a>,
+            the agency I co-founded, and on my own.
+          </p>
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-8 md:gap-x-6">
+            {websites.map(w => (
+              <a key={w.title} href={w.url} target="_blank" rel="noopener noreferrer" className="group block" data-cursor>
+                <div className="border border-line overflow-hidden rounded-sm mb-3 group-hover:border-rust transition-colors">
+                  <img src={w.image} alt={`${w.title} homepage`} loading="lazy" className="w-full aspect-[16/10] object-cover object-top" />
+                </div>
+                <h4 className="font-display text-ink text-[1.05rem] leading-snug group-hover:text-rust transition-colors">{w.title}</h4>
+                <span className="font-sans text-[0.72rem] text-mid">{w.type}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+
+        {/* Rest of GitHub */}
+        <div className="mt-20 md:mt-28">
+          <SubHead title="More on GitHub" />
+          <div className="grid md:grid-cols-2 gap-x-12 gap-y-12 mt-8">
+            {repoGroups.map(group => (
+              <div key={group.name}>
+                <h4 className="font-display italic text-rust text-[1.1rem] border-b border-line pb-3">{group.name}</h4>
+                <ul>
+                  {group.repos.map(r => (
+                    <li key={r.name} className="border-b border-line-faint py-3">
+                      <a href={r.url} target="_blank" rel="noopener noreferrer" className="font-sans text-[0.84rem] font-medium text-ink hover:text-rust transition-colors break-words" data-cursor>{r.name}</a>
+                      <span className="font-sans text-[0.76rem] text-mid block">{r.about}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <a
+            href={GITHUB}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-block mt-10 font-sans text-[0.82rem] font-medium px-7 py-3.5 bg-rust text-bg hover:bg-ink transition-colors duration-200 rounded-sm"
+            data-cursor
+          >
+            See my GitHub
+          </a>
+        </div>
       </div>
     </section>
   )

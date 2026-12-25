@@ -67,7 +67,7 @@ export default function About() {
               {[
                 { label: 'Based in',   value: personal.location },
                 { label: 'Status',     value: personal.status },
-                { label: 'Graduating', value: personal.graduation },
+                { label: 'Graduated', value: personal.graduation },
               ].map(({ label, value }) => (
                 <div key={label} className="border-t border-line-faint pt-3">
                   <span className="font-sans text-[0.58rem] uppercase tracking-[0.2em] text-dim block mb-0.5">{label}</span>
@@ -86,8 +86,7 @@ export default function About() {
               className="font-display italic text-ink leading-[1.3] mb-8"
               style={{ fontSize: 'clamp(1.4rem, 3vw, 2rem)' }}
             >
-              "I build systems that hold up under real-world load — from IoT telemetry pipelines on GCP
-              to enterprise network automation at CBC News."
+              "I want to build reliable systems that people actually use, and keep growing as an engineer."
             </motion.p>
 
             {/* Body paragraphs */}
@@ -97,24 +96,22 @@ export default function About() {
               className="font-sans text-[0.9rem] text-mid leading-[1.85] space-y-4 mb-10"
             >
               <p>
-                I'm <strong className="font-semibold text-ink">Harsh Tamakuwala</strong> — a Software
-                Engineering student at <strong className="font-semibold text-ink">Ontario Tech University</strong>,
-                specialising in IoT Systems, graduating April 2026. I care deeply about software that
-                operates at infrastructure scale, where reliability and automation aren't optional —
-                they're the baseline.
+                I'm <strong className="font-semibold text-ink">Harsh Tamakuwala</strong>, a software engineer
+                in Toronto and a 2026 Software Engineering graduate of{' '}
+                <strong className="font-semibold text-ink">Ontario Tech University</strong>. I specialize in
+                Python backend development and automation.
               </p>
               <p>
-                Most recently I interned at <strong className="font-semibold text-ink">CBC News</strong> as
-                a Network Engineering Intern. I built Python automation that cut deployment time by{' '}
-                <strong className="font-semibold text-rust">80%</strong>, tracked inventory across{' '}
-                <strong className="font-semibold text-rust">1000+ network devices</strong>, and surfaced{' '}
-                <strong className="font-semibold text-rust">$8M+ in cost savings</strong> on a $44M Arista
-                infrastructure project.
+                At <strong className="font-semibold text-ink">CBC-Radio Canada</strong> I built network
+                provisioning tools that cut configuration time by{' '}
+                <strong className="font-semibold text-rust">80%</strong> and inventory automation that
+                tracks <strong className="font-semibold text-rust">1,000+ devices</strong>.
               </p>
               <p>
-                I'm most comfortable at the backend and cloud layer — designing data pipelines,
-                containerised services, and the kind of internal tooling that makes engineering teams
-                dramatically more productive.
+                I also co-founded{' '}
+                <a href="https://www.striveweb.ca/" target="_blank" rel="noopener noreferrer" className="font-semibold text-ink underline-grow" data-cursor>Strive Web Design</a>,
+                where I build websites and AI automation for small businesses, and I ship full-stack
+                projects with Next.js, FastAPI, PostgreSQL, Docker and Google Cloud.
               </p>
             </motion.div>
 
@@ -122,17 +119,17 @@ export default function About() {
             <motion.div
               {...reveal(0.44)}
               animate={inView ? reveal(0.44).animate : reveal(0.44).initial}
-              className="grid grid-cols-2 gap-6 border-t border-line pt-7"
+              className="grid grid-cols-1 sm:grid-cols-2 gap-6 border-t border-line pt-7"
             >
               {[
                 { label: 'Degree',  value: personal.education },
                 { label: 'School',  value: personal.school },
-                { label: 'Focus',   value: 'Backend · Cloud · IoT' },
+                { label: 'Focus',   value: 'Backend · Cloud · Automation' },
                 { label: 'Contact', value: personal.email },
               ].map(({ label, value }) => (
                 <div key={label}>
                   <span className="font-sans text-[0.58rem] uppercase tracking-[0.2em] text-dim block mb-1">{label}</span>
-                  <span className="font-sans text-[0.84rem] text-ink">{value}</span>
+                  <span className="font-sans text-[0.84rem] text-ink break-words">{value}</span>
                 </div>
               ))}
             </motion.div>
