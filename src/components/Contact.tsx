@@ -1,3 +1,4 @@
+import type { MouseEvent } from 'react'
 import { personal } from '../data/resume'
 import Reveal from './Reveal'
 
@@ -6,6 +7,16 @@ const items = [
   { label: 'GitHub', value: 'Harsh-0214', href: personal.github },
   { label: 'Phone', value: personal.phone, href: `tel:${personal.phone.replace(/-/g, '')}` },
 ]
+
+// Opens a new Gmail message with the address filled in
+const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(personal.email)}`
+
+// Gmail's compose link is unreliable on phones, so use their mail app there
+function openMailAppOnTouch(e: MouseEvent) {
+  if (!matchMedia('(pointer: coarse)').matches) return
+  e.preventDefault()
+  location.href = `mailto:${personal.email}`
+}
 
 export default function Contact() {
   return (
@@ -18,7 +29,10 @@ export default function Contact() {
           I'm open to software engineering roles in Canada and the US, especially in backend, cloud and automation.
         </p>
         <a
-          href={`mailto:${personal.email}`}
+          href={gmailUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={openMailAppOnTouch}
           className="inline-block font-display underline decoration-2 underline-offset-[0.18em] hover:no-underline"
           style={{ fontSize: 'clamp(1.35rem, 4vw, 4rem)' }}
         >
