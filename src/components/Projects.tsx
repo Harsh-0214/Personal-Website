@@ -1,10 +1,9 @@
 import { useState } from 'react'
 import { FaGithub } from 'react-icons/fa'
 import { mainProjects, websites, repoGroups, GITHUB, type Project } from '../data/projects'
+import { useGitHub } from '../data/github'
 import { techIconMap } from '../data/techIcons'
 import Reveal from './Reveal'
-
-const repoCount = repoGroups.reduce((n, g) => n + g.repos.length, 0)
 
 function ProjectCard({ project }: { project: Project }) {
   return (
@@ -54,6 +53,9 @@ function ProjectCard({ project }: { project: Project }) {
 
 export default function Projects() {
   const [showRepos, setShowRepos] = useState(false)
+  const { newRepos } = useGitHub()
+  const groups = newRepos.length ? [{ name: 'New', repos: newRepos }, ...repoGroups] : repoGroups
+  const repoCount = groups.reduce((n, g) => n + g.repos.length, 0)
 
   return (
     <section id="projects" className="wrap section border-t border-line">
@@ -117,7 +119,7 @@ export default function Projects() {
         </div>
         <div id="repo-list" hidden={!showRepos}>
           <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-x-10 gap-y-12 mt-12">
-            {repoGroups.map(group => (
+            {groups.map(group => (
               <div key={group.name}>
                 <h4 className="font-display text-[1.35rem] text-gold mb-4">{group.name}</h4>
                 <ul className="space-y-4">
