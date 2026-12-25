@@ -45,7 +45,7 @@ export default function Nav() {
       <header className="fixed top-0 inset-x-0 z-50 bg-bg/95 border-b border-line">
         <nav className="wrap h-16 flex items-center justify-between" aria-label="Main">
           <a href="#hero" onClick={() => setOpen(false)} aria-label="Harsh Tamakuwala, back to top" className="font-display italic text-2xl leading-none">
-            HT<span className="text-hot not-italic">.</span>
+            HT<span className="text-accent not-italic">.</span>
           </a>
 
           <div className="hidden md:flex items-center gap-7 lg:gap-9">
@@ -54,12 +54,12 @@ export default function Nav() {
                 key={l.href}
                 href={l.href}
                 aria-current={active === l.href ? 'true' : undefined}
-                className={`text-[0.95rem] py-2 transition-colors ${active === l.href ? 'text-hot' : 'text-mid hover:text-ink'}`}
+                className={`text-[0.95rem] py-2 transition-colors ${active === l.href ? 'text-accent' : 'text-mid hover:text-ink'}`}
               >
                 {l.label}
               </a>
             ))}
-            <a href={resumePdf} download="Harsh_Tamakuwala_Resume.pdf" className="text-[0.95rem] font-semibold text-sky hover:text-ink transition-colors py-2">
+            <a href={resumePdf} download="Harsh_Tamakuwala_Resume.pdf" className="text-[0.95rem] font-semibold text-gold hover:text-ink transition-colors py-2">
               Resume
             </a>
           </div>
@@ -75,7 +75,7 @@ export default function Nav() {
             <span className={`block w-6 h-0.5 bg-ink transition-transform ${open ? '-translate-y-[4px] -rotate-45' : ''}`} />
           </button>
         </nav>
-        <motion.div className="absolute -bottom-px inset-x-0 h-0.5 bg-hot origin-left" style={{ scaleX: scrollYProgress }} aria-hidden="true" />
+        <motion.div className="absolute -bottom-px inset-x-0 h-0.5 bg-accent origin-left" style={{ scaleX: scrollYProgress }} aria-hidden="true" />
       </header>
 
       <AnimatePresence>
@@ -89,11 +89,11 @@ export default function Nav() {
             className="fixed inset-0 z-40 bg-bg wrap pt-24 pb-10 flex flex-col gap-5 overflow-y-auto md:hidden"
           >
             {links.map(l => (
-              <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="font-display text-4xl py-1 hover:text-hot transition-colors">
+              <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="font-display text-4xl py-1 hover:text-accent transition-colors">
                 {l.label}
               </a>
             ))}
-            <a href={resumePdf} download="Harsh_Tamakuwala_Resume.pdf" className="btn btn-hot self-start mt-4">Download resume</a>
+            <a href={resumePdf} download="Harsh_Tamakuwala_Resume.pdf" className="btn btn-accent self-start mt-4">Download resume</a>
           </motion.div>
         )}
       </AnimatePresence>

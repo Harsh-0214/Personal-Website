@@ -19,11 +19,11 @@ function ProjectCard({ project }: { project: Project }) {
         <h3 className="font-display text-[1.7rem] md:text-[2rem] leading-tight flex flex-wrap items-center gap-x-3 gap-y-2 mb-3">
           {project.title}
           {project.tag && (
-            <span className="font-sans text-[0.8rem] font-semibold text-bg bg-sky px-2.5 py-1 rounded leading-none">{project.tag}</span>
+            <span className="font-sans text-[0.8rem] font-semibold text-bg bg-gold px-2.5 py-1 rounded leading-none">{project.tag}</span>
           )}
         </h3>
         <p className="text-ink/90 leading-relaxed mb-5">{project.description}</p>
-        <ul className="space-y-2.5 text-[0.95rem] text-mid leading-relaxed list-disc pl-5 marker:text-hot mb-6">
+        <ul className="space-y-2.5 text-[0.95rem] text-mid leading-relaxed list-disc pl-5 marker:text-accent mb-6">
           {project.points.map(point => <li key={point}>{point}</li>)}
         </ul>
         <ul className="flex flex-wrap gap-x-4 gap-y-2 text-[0.85rem] text-mid mt-auto mb-6" aria-label="Built with">
@@ -31,7 +31,7 @@ function ProjectCard({ project }: { project: Project }) {
             const Icon = techIconMap[s]
             return (
               <li key={s} className="inline-flex items-center gap-1.5">
-                {Icon && <Icon className="w-3.5 h-3.5 text-sky" aria-hidden="true" />}
+                {Icon && <Icon className="w-3.5 h-3.5 text-gold" aria-hidden="true" />}
                 {s}
               </li>
             )
@@ -93,7 +93,7 @@ export default function Projects() {
                   className="w-full aspect-[16/10] object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
                 />
               </div>
-              <h4 className="font-semibold leading-snug group-hover:text-hot transition-colors">{w.title}</h4>
+              <h4 className="font-semibold leading-snug group-hover:text-accent transition-colors">{w.title}</h4>
               <span className="text-[0.85rem] text-mid">{w.type}</span>
             </a>
           ))}
@@ -119,11 +119,11 @@ export default function Projects() {
           <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-x-10 gap-y-12 mt-12">
             {repoGroups.map(group => (
               <div key={group.name}>
-                <h4 className="font-display text-[1.35rem] text-sky mb-4">{group.name}</h4>
+                <h4 className="font-display text-[1.35rem] text-gold mb-4">{group.name}</h4>
                 <ul className="space-y-4">
                   {group.repos.map(r => (
                     <li key={r.name}>
-                      <a href={r.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-[0.95rem] hover:text-hot transition-colors break-words">{r.name}</a>
+                      <a href={r.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-[0.95rem] hover:text-accent transition-colors break-words">{r.name}</a>
                       <span className="text-[0.85rem] text-mid block">{r.about}</span>
                     </li>
                   ))}

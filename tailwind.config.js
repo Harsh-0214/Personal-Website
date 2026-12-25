@@ -9,8 +9,8 @@ export default {
         line:    'rgb(var(--c-line) / <alpha-value>)',
         ink:     'rgb(var(--c-ink) / <alpha-value>)',
         mid:     'rgb(var(--c-mid) / <alpha-value>)',
-        hot:     'rgb(var(--c-hot) / <alpha-value>)',
-        sky:    'rgb(var(--c-sky) / <alpha-value>)',
+        accent:     'rgb(var(--c-accent) / <alpha-value>)',
+        gold:    'rgb(var(--c-gold) / <alpha-value>)',
       },
       fontFamily: {
         display: ['"DM Serif Display"', 'Georgia', 'serif'],

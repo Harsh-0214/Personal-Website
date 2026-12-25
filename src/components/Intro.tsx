@@ -43,8 +43,8 @@ export default function Intro({ children }: { children: ReactNode }) {
     if (!playing || !canvas || !ctx || !page) return
 
     const bg = paletteColour('bg')
-    const hot = paletteColour('hot')
-    const sky = paletteColour('sky')
+    const accent = paletteColour('accent')
+    const gold = paletteColour('gold')
     let w = 0, h = 0, raf = 0, start = 0
 
     // Each dot orbits in the disc; inner dots move faster, as in a real one
@@ -100,7 +100,7 @@ export default function Intro({ children }: { children: ReactNode }) {
           const x = Math.cos(a) * r
           const y = s * r * flat
           const tilt = -0.3 * (1 - open)
-          ctx.fillStyle = `rgba(${d.dist < 2.4 ? hot : sky},${arrive * (1 - open * 0.5) * clamp(1.5 - d.dist / 5.5)})`
+          ctx.fillStyle = `rgba(${d.dist < 2.4 ? accent : gold},${arrive * (1 - open * 0.5) * clamp(1.5 - d.dist / 5.5)})`
           ctx.beginPath()
           ctx.arc(cx + x * Math.cos(tilt) - y * Math.sin(tilt), cy + x * Math.sin(tilt) + y * Math.cos(tilt), d.size * (1 + open * 2.5), 0, Math.PI * 2)
           ctx.fill()
@@ -110,10 +110,10 @@ export default function Intro({ children }: { children: ReactNode }) {
       drawDots(false)
       // Event horizon with its bright rim
       ctx.save()
-      ctx.shadowColor = `rgb(${hot})`
+      ctx.shadowColor = `rgb(${accent})`
       ctx.shadowBlur = 36
       ctx.fillStyle = '#000'
-      ctx.strokeStyle = `rgba(${hot},${arrive})`
+      ctx.strokeStyle = `rgba(${accent},${arrive})`
       ctx.lineWidth = 2.5 + open * 7
       ctx.beginPath()
       ctx.arc(cx, cy, radius, 0, Math.PI * 2)
@@ -162,7 +162,7 @@ export default function Intro({ children }: { children: ReactNode }) {
           <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" />
           <div className="absolute inset-0 grid place-items-center">
             <div ref={markRef} className="font-display italic leading-none opacity-0" style={{ fontSize: '11.5vmin' }}>
-              HT<span className="text-hot not-italic">.</span>
+              HT<span className="text-accent not-italic">.</span>
             </div>
           </div>
         </div>

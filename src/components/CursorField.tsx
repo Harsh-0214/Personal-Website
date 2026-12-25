@@ -18,8 +18,8 @@ export default function CursorField() {
     if (!canvas || !ctx) return
     if (!matchMedia('(pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
-    const hot = paletteColour('hot')
-    const sky = paletteColour('sky')
+    const accent = paletteColour('accent')
+    const gold = paletteColour('gold')
     let w = 0, h = 0, raf = 0
     let tx = 0, ty = 0, x = 0, y = 0      // pointer target and eased position
     let power = 0, targetPower = 0        // fades the light in and out
@@ -67,7 +67,7 @@ export default function CursorField() {
           // Dots lean away from the pointer; accent at the centre, second colour at the rim
           // (no blending: the midpoint of the two is a muddy grey)
           const push = d ? (near * 9) / d : 0
-          ctx.fillStyle = `rgba(${near > 0.38 ? hot : sky},${Math.min(1, glow * 1.3)})`
+          ctx.fillStyle = `rgba(${near > 0.38 ? accent : gold},${Math.min(1, glow * 1.3)})`
           ctx.beginPath()
           ctx.arc(px + dx * push, py + dy * push, 1 + glow * 2.6, 0, Math.PI * 2)
           ctx.fill()

@@ -12,7 +12,7 @@ export default function Hero() {
   return (
     <section id="hero" className="wrap min-h-[100svh] pt-24 pb-10 flex flex-col justify-between gap-10">
       <div className="my-auto">
-        <motion.p {...rise(0)} className="text-[1.1rem] md:text-[1.35rem] font-medium text-sky mb-5 md:mb-7">
+        <motion.p {...rise(0)} className="text-[1.1rem] md:text-[1.35rem] font-medium text-gold mb-5 md:mb-7">
           Software engineer in Toronto, open to <span className="whitespace-nowrap">full-time</span> roles
         </motion.p>
         <motion.h1
@@ -20,14 +20,14 @@ export default function Hero() {
           className="font-display leading-[1.02] tracking-[-0.01em]"
           style={{ fontSize: 'clamp(2.75rem, 6vw, 6rem)' }}
         >
-          {personal.firstName} <em className="text-hot">{personal.lastName}</em>
+          {personal.firstName} <em className="text-accent">{personal.lastName}</em>
         </motion.h1>
         <motion.div {...rise(0.12)}>
           <p className="text-[1.05rem] md:text-[1.25rem] text-mid leading-relaxed max-w-[38em] mt-6 mb-8">
             {personal.tagline}
           </p>
           <div className="flex flex-wrap gap-3">
-            <a href="#projects" className="btn btn-hot">View projects</a>
+            <a href="#projects" className="btn btn-accent">View projects</a>
             <a href={resumePdf} download="Harsh_Tamakuwala_Resume.pdf" className="btn btn-line">Download resume</a>
           </div>
         </motion.div>
