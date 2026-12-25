@@ -1,141 +1,52 @@
-import { motion, useInView } from 'framer-motion'
-import { useRef } from 'react'
 import { personal } from '../data/resume'
 import photo from '../assets/image-1780262826955.jpg'
+import Reveal from './Reveal'
 
-/* Shared editorial section header used by all sections */
-export function SectionHead({ num, title }: { num: string; title: string }) {
-  return (
-    <div className="mb-14 md:mb-20">
-      <div className="flex items-center gap-3 mb-4">
-        <div className="w-10 h-px bg-line flex-shrink-0" />
-        <span className="font-sans text-[0.62rem] text-dim uppercase tracking-[0.22em]">{num}</span>
-      </div>
-      <h2
-        className="font-display text-ink leading-[0.9]"
-        style={{ fontSize: 'clamp(2.4rem, 5.5vw, 4.5rem)' }}
-      >
-        {title}
-      </h2>
-    </div>
-  )
-}
-
-const reveal = (delay = 0) => ({
-  initial: { opacity: 0, y: 28 },
-  animate: {
-    opacity: 1,
-    y: 0,
-    transition: { delay, duration: 0.8, ease: [0.25, 1, 0.5, 1] },
-  },
-})
+const facts = [
+  { label: 'Degree', value: personal.education },
+  { label: 'School', value: personal.school },
+  { label: 'Graduated', value: personal.graduation },
+  { label: 'Based in', value: personal.location },
+]
 
 export default function About() {
-  const ref    = useRef(null)
-  const inView = useInView(ref, { once: true, margin: '-80px' })
-
   return (
-    <section id="about" className="bg-bg">
-      <div ref={ref} className="max-w-6xl mx-auto px-6 sm:px-8 md:px-14 py-16 md:py-28">
-
-        <motion.div
-          variants={{ hidden: { opacity: 0, y: 28 }, show: { opacity: 1, y: 0, transition: { duration: 0.8 } } }}
-          initial="hidden"
-          animate={inView ? 'show' : 'hidden'}
-        >
-          <SectionHead num="01" title="About" />
-        </motion.div>
-
-        <div className="grid md:grid-cols-[240px_1fr] lg:grid-cols-[280px_1fr] gap-10 md:gap-16 items-start">
-
-          {/* Left: Avatar + quick facts */}
-          <motion.div {...reveal(0.1)} animate={inView ? reveal(0.1).animate : reveal(0.1).initial}>
-            {/* Photo */}
-            <div className="relative aspect-[3/4] bg-surface border border-line overflow-hidden mb-6 max-w-[220px] md:max-w-none">
-              <img
-                src={photo}
-                alt={personal.name}
-                className="absolute inset-0 w-full h-full object-cover object-top"
-              />
-              {/* Corner brackets */}
-              <div className="absolute top-3 left-3 w-4 h-4 border-t-2 border-l-2 border-rust/50" />
-              <div className="absolute bottom-3 right-3 w-4 h-4 border-b-2 border-r-2 border-rust/50" />
-            </div>
-
-            {/* Quick facts */}
-            <div className="space-y-3">
-              {[
-                { label: 'Based in',   value: personal.location },
-                { label: 'Status',     value: personal.status },
-                { label: 'Graduated', value: personal.graduation },
-              ].map(({ label, value }) => (
-                <div key={label} className="border-t border-line-faint pt-3">
-                  <span className="font-sans text-[0.58rem] uppercase tracking-[0.2em] text-dim block mb-0.5">{label}</span>
-                  <span className="font-sans text-[0.82rem] text-ink">{value}</span>
-                </div>
-              ))}
-            </div>
-          </motion.div>
-
-          {/* Right: Bio */}
-          <div>
-            {/* Pull-quote */}
-            <motion.p
-              {...reveal(0.2)}
-              animate={inView ? reveal(0.2).animate : reveal(0.2).initial}
-              className="font-display italic text-ink leading-[1.3] mb-8"
-              style={{ fontSize: 'clamp(1.4rem, 3vw, 2rem)' }}
-            >
-              "I want to build reliable systems that people actually use, and keep growing as an engineer."
-            </motion.p>
-
-            {/* Body paragraphs */}
-            <motion.div
-              {...reveal(0.32)}
-              animate={inView ? reveal(0.32).animate : reveal(0.32).initial}
-              className="font-sans text-[0.9rem] text-mid leading-[1.85] space-y-4 mb-10"
-            >
-              <p>
-                I'm <strong className="font-semibold text-ink">Harsh Tamakuwala</strong>, a software engineer
-                in Toronto and a 2026 Software Engineering graduate of{' '}
-                <strong className="font-semibold text-ink">Ontario Tech University</strong>. I specialize in
-                Python backend development and automation.
-              </p>
-              <p>
-                At <strong className="font-semibold text-ink">CBC-Radio Canada</strong> I built network
-                provisioning tools that cut configuration time by{' '}
-                <strong className="font-semibold text-rust">80%</strong> and inventory automation that
-                tracks <strong className="font-semibold text-rust">1,000+ devices</strong>.
-              </p>
-              <p>
-                I also co-founded{' '}
-                <a href="https://www.striveweb.ca/" target="_blank" rel="noopener noreferrer" className="font-semibold text-ink underline-grow" data-cursor>Strive Web Design</a>,
-                where I build websites and AI automation for small businesses, and I ship full-stack
-                projects with Next.js, FastAPI, PostgreSQL, Docker and Google Cloud.
-              </p>
-            </motion.div>
-
-            {/* Education + focus */}
-            <motion.div
-              {...reveal(0.44)}
-              animate={inView ? reveal(0.44).animate : reveal(0.44).initial}
-              className="grid grid-cols-1 sm:grid-cols-2 gap-6 border-t border-line pt-7"
-            >
-              {[
-                { label: 'Degree',  value: personal.education },
-                { label: 'School',  value: personal.school },
-                { label: 'Focus',   value: 'Backend · Cloud · Automation' },
-                { label: 'Contact', value: personal.email },
-              ].map(({ label, value }) => (
-                <div key={label}>
-                  <span className="font-sans text-[0.58rem] uppercase tracking-[0.2em] text-dim block mb-1">{label}</span>
-                  <span className="font-sans text-[0.84rem] text-ink break-words">{value}</span>
-                </div>
-              ))}
-            </motion.div>
+    <section id="about" className="wrap section border-t border-line">
+      <div className="grid md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-10 md:gap-16 lg:gap-24 items-center">
+        <Reveal>
+          <img
+            src={photo}
+            alt={personal.name}
+            loading="lazy"
+            className="w-full aspect-[4/5] object-cover object-[50%_30%] rounded-lg"
+          />
+        </Reveal>
+        <Reveal delay={0.08}>
+          <h2 className="heading mb-8">About</h2>
+          <div className="text-[1.1rem] md:text-[1.25rem] text-mid leading-relaxed space-y-5 max-w-[36em]">
+            <p className="text-ink">
+              I want to build reliable systems that people actually use, and keep growing as an engineer.
+            </p>
+            <p>
+              At CBC-Radio Canada I built network provisioning tools that cut configuration time by 80%
+              and inventory automation that tracks 1,000+ devices.
+            </p>
+            <p>
+              I also co-founded{' '}
+              <a href="https://www.striveweb.ca/" target="_blank" rel="noopener noreferrer" className="link text-ink">Strive Web Design</a>,
+              where I build websites and AI automation for small businesses, and I ship full-stack
+              projects with Next.js, FastAPI, PostgreSQL, Docker and Google Cloud.
+            </p>
           </div>
-
-        </div>
+          <dl className="grid sm:grid-cols-2 gap-x-10 gap-y-5 border-t border-line mt-10 pt-8">
+            {facts.map(f => (
+              <div key={f.label}>
+                <dt className="text-[0.85rem] text-mid">{f.label}</dt>
+                <dd className="font-semibold">{f.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </Reveal>
       </div>
     </section>
   )

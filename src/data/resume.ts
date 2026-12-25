@@ -2,9 +2,6 @@ export const personal = {
   name: 'Harsh Tamakuwala',
   firstName: 'Harsh',
   lastName: 'Tamakuwala',
-  initials: 'HT',
-  role: 'Software Engineer',
-  eyebrow: 'Python Backend · Cloud · Automation',
   tagline: "I'm a software engineer specializing in Python backend development and automation. I've built network provisioning tools at CBC-Radio Canada, and I co-founded Strive Web Design.",
   location: 'Toronto, ON, Canada',
   email: 'harshtamakuwala03@gmail.com',
@@ -14,17 +11,13 @@ export const personal = {
   education: 'B.Eng. (Honours), Software Engineering',
   school: 'Ontario Tech University',
   graduation: 'April 2026',
-  status: 'Open to software engineering roles',
 };
 
 export const stats = [
-  { value: '80%', label: 'Less Config Time' },
-  { value: '1,000+', label: 'Devices Tracked' },
-  { value: '30+', label: 'Websites Delivered' },
+  { value: '80%', label: 'Less config time' },
+  { value: '1,000+', label: 'Devices tracked' },
+  { value: '30+', label: 'Websites delivered' },
 ];
-
-export const skillCategories = ['All', 'Languages', 'Frameworks', 'Cloud & DevOps', 'Data', 'Automation & AI', 'Tools'] as const;
-export type SkillCategory = typeof skillCategories[number];
 
 export const skills: Record<string, string[]> = {
   Languages:         ['Python', 'Java', 'JavaScript', 'TypeScript', 'C', 'C++', 'SQL', 'PowerShell'],
@@ -35,9 +28,7 @@ export const skills: Record<string, string[]> = {
   Tools:             ['Git', 'Jira', 'Postman', 'PyTest', 'JUnit'],
 };
 
-export const marqueeRow1 = ['Python', 'FastAPI', 'Django', 'Next.js', 'React', 'TypeScript', 'JavaScript', 'Node.js', 'Java', 'Spring Boot', 'C++', 'REST APIs'];
-
-export const marqueeRow2 = ['GCP', 'AWS', 'Docker', 'Kubernetes', 'PostgreSQL', 'BigQuery', 'GitHub Actions', 'Jenkins', 'Grafana', 'Linux', 'Ansible', 'NetBox'];
+export const marqueeItems = ['Python', 'FastAPI', 'Django', 'Next.js', 'React', 'TypeScript', 'JavaScript', 'Node.js', 'Java', 'Spring Boot', 'C++', 'REST APIs', 'GCP', 'AWS', 'Docker', 'Kubernetes', 'PostgreSQL', 'BigQuery', 'GitHub Actions', 'Jenkins', 'Grafana', 'Linux', 'Ansible', 'NetBox'];
 
 export const experience = [
   {
