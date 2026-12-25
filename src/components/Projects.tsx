@@ -61,13 +61,11 @@ export default function Projects() {
     <section id="projects" className="wrap section border-t border-line">
       <Reveal><h2 className="heading mb-10 md:mb-14">Projects</h2></Reveal>
 
-      {/* Two large cards, then three */}
-      <div className="grid md:grid-cols-2 xl:grid-cols-6 gap-5 md:gap-7">
+      <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-5 md:gap-7">
         {mainProjects.map((p, i) => (
           <Reveal
             key={p.title}
-            delay={i < 2 ? i * 0.07 : (i - 2) * 0.07}
-            className={i < 2 ? 'xl:col-span-3' : i === mainProjects.length - 1 ? 'md:col-span-2' : 'xl:col-span-2'}
+            delay={(i % 3) * 0.07}
           >
             <ProjectCard project={p} />
           </Reveal>
