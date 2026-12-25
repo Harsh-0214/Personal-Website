@@ -1,5 +1,6 @@
 import stemsplit from '../assets/projects/stemsplit.jpg'
 import ueiCloud from '../assets/projects/uei-cloud.jpg'
+import affordly from '../assets/projects/affordly.jpg'
 import repwise from '../assets/projects/repwise.jpg'
 import moneyprinter2 from '../assets/projects/moneyprinter2.jpg'
 import moneyprinter from '../assets/projects/moneyprinter.jpg'
@@ -55,6 +56,18 @@ export const mainProjects: Project[] = [
     stack: ['Python', 'FastAPI', 'PostgreSQL', 'Next.js', 'Docker', 'Grafana', 'GCP'],
     github: repo('uei-cloud'),
     demo: 'https://uei-cloud.vercel.app',
+  },
+  {
+    title: 'Affordly',
+    image: affordly,
+    description: 'Money app for people in Canada that answers plain questions, like "Can I afford this?" and "How far away is a house?", from your own bank statements.',
+    points: [
+      'Reads PDF statements inside the browser, so the file never reaches the server',
+      'Every figure comes from tested Python; the optional AI only rewords answers and never supplies a number',
+      'GitHub Actions runs type checks, PostgreSQL integration tests and Playwright browser tests',
+    ],
+    stack: ['Python', 'FastAPI', 'Next.js', 'TypeScript', 'PostgreSQL', 'Docker', 'Anthropic API'],
+    github: repo('Affordly'),
   },
   {
     title: 'RepWise',

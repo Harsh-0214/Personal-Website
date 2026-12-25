@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { GITHUB } from './projects'
+import { GITHUB, mainProjects } from './projects'
 
 export interface Activity {
   repo: string
@@ -87,7 +87,7 @@ async function fetchData(): Promise<GitHubData> {
   return {
     activity: activity.length === SHOW ? activity : savedActivity,
     newRepos: repos
-      .filter(r => Date.parse(r.created_at) > LISTED_UNTIL)
+      .filter(r => Date.parse(r.created_at) > LISTED_UNTIL && !mainProjects.some(p => p.github === r.html_url))
       .map(r => ({ name: r.name, about: r.description || 'New project', url: r.html_url })),
   }
 }
