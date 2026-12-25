@@ -1,10 +1,9 @@
 import { useEffect, useRef } from 'react'
+import { paletteColour } from '../lib'
 
 const GAP = 30       // distance between dots
 const RADIUS = 190   // how far the pointer's light reaches
 const WAVE_MS = 900  // click ripple duration
-const HOT = [255, 107, 53]
-const SKY = [126, 200, 255]
 
 /**
  * A dot grid behind the page that lights up around the pointer and ripples on
@@ -19,6 +18,8 @@ export default function CursorField() {
     if (!canvas || !ctx) return
     if (!matchMedia('(pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
+    const accent = paletteColour('accent')
+    const gold = paletteColour('gold')
     let w = 0, h = 0, raf = 0
     let tx = 0, ty = 0, x = 0, y = 0      // pointer target and eased position
     let power = 0, targetPower = 0        // fades the light in and out
@@ -63,11 +64,10 @@ export default function CursorField() {
             glow = Math.max(glow, Math.max(0, 1 - edge / 50) * (1 - p))
           }
           if (glow < 0.02) continue
-          // Dots lean away from the pointer; orange at the centre, sky at the rim
+          // Dots lean away from the pointer; accent at the centre, second colour at the rim
           // (no blending: the midpoint of the two is a muddy grey)
           const push = d ? (near * 9) / d : 0
-          const [r, g, b] = near > 0.38 ? HOT : SKY
-          ctx.fillStyle = `rgba(${r},${g},${b},${Math.min(1, glow * 1.3)})`
+          ctx.fillStyle = `rgba(${near > 0.38 ? accent : gold},${Math.min(1, glow * 1.3)})`
           ctx.beginPath()
           ctx.arc(px + dx * push, py + dy * push, 1 + glow * 2.6, 0, Math.PI * 2)
           ctx.fill()

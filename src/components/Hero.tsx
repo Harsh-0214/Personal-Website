@@ -12,39 +12,35 @@ export default function Hero() {
   return (
     <section id="hero" className="wrap min-h-[100svh] pt-24 pb-10 flex flex-col justify-between gap-10">
       <div className="my-auto">
-        <motion.p {...rise(0)} className="text-[1.1rem] md:text-[1.35rem] font-medium text-sky mb-5 md:mb-7">
+        <motion.p {...rise(0)} className="text-[1.1rem] md:text-[1.35rem] font-medium text-gold mb-5 md:mb-7">
           Software engineer in Toronto, open to <span className="whitespace-nowrap">full-time</span> roles
         </motion.p>
         <motion.h1
           {...rise(0.06)}
-          className="font-display leading-[0.92] tracking-[-0.015em]"
-          style={{ fontSize: 'min(15vw, 31svh)' }}
+          className="font-display leading-[1.02] tracking-[-0.01em]"
+          style={{ fontSize: 'clamp(2.75rem, 6vw, 6rem)' }}
         >
-          {personal.firstName}
-          <br />
-          <em className="text-hot">{personal.lastName}</em>
+          {personal.firstName} <em className="text-accent">{personal.lastName}</em>
         </motion.h1>
-      </div>
-
-      <motion.div {...rise(0.14)} className="grid lg:grid-cols-[minmax(0,1fr)_auto] gap-10 lg:gap-20 items-end">
-        <div>
-          <p className="text-[1.05rem] md:text-[1.2rem] text-mid leading-relaxed max-w-[38em] mb-7">
+        <motion.div {...rise(0.12)}>
+          <p className="text-[1.05rem] md:text-[1.25rem] text-mid leading-relaxed max-w-[38em] mt-6 mb-8">
             {personal.tagline}
           </p>
           <div className="flex flex-wrap gap-3">
-            <a href="#projects" className="btn btn-hot">View projects</a>
+            <a href="#projects" className="btn btn-accent">View projects</a>
             <a href={resumePdf} download="Harsh_Tamakuwala_Resume.pdf" className="btn btn-line">Download resume</a>
           </div>
-        </div>
-        <dl className="grid grid-cols-3 gap-5 sm:gap-10 lg:gap-14">
-          {stats.map(s => (
-            <div key={s.label} className="flex flex-col-reverse justify-end">
-              <dt className="text-[0.85rem] text-mid mt-1.5">{s.label}</dt>
-              <dd className="font-display text-[1.9rem] md:text-[2.8rem] leading-none">{s.value}</dd>
-            </div>
-          ))}
-        </dl>
-      </motion.div>
+        </motion.div>
+      </div>
+
+      <motion.dl {...rise(0.18)} className="grid grid-cols-3 gap-5 sm:gap-10 border-t border-line pt-7">
+        {stats.map(s => (
+          <div key={s.label} className="flex flex-col-reverse justify-end">
+            <dt className="text-[0.85rem] md:text-[0.95rem] text-mid mt-1.5">{s.label}</dt>
+            <dd className="font-display text-[1.9rem] md:text-[2.8rem] leading-none">{s.value}</dd>
+          </div>
+        ))}
+      </motion.dl>
     </section>
   )
 }

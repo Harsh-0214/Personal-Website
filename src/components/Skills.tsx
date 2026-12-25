@@ -6,7 +6,7 @@ export default function Skills() {
   return (
     <section id="skills">
       {/* Decorative belt; the full list is below */}
-      <div className="bg-sky text-bg overflow-hidden py-4 md:py-5" aria-hidden="true">
+      <div className="bg-gold text-bg overflow-hidden py-4 md:py-5" aria-hidden="true">
         <div className="flex w-max animate-belt hover:[animation-play-state:paused]">
           {[...marqueeItems, ...marqueeItems].map((s, i) => {
             const Icon = techIconMap[s]
@@ -25,7 +25,7 @@ export default function Skills() {
         <Reveal className="grid sm:grid-cols-2 xl:grid-cols-3 gap-x-12 gap-y-12">
           {Object.entries(skills).map(([group, items]) => (
             <div key={group}>
-              <h3 className="font-display text-[1.5rem] text-hot mb-4">{group}</h3>
+              <h3 className="font-display text-[1.5rem] text-accent mb-4">{group}</h3>
               <ul className="flex flex-wrap gap-x-5 gap-y-3">
                 {items.map(s => {
                   const Icon = techIconMap[s]

@@ -9,7 +9,7 @@ const items = [
 
 export default function Contact() {
   return (
-    <section id="contact" className="on-colour bg-hot text-bg wrap section">
+    <section id="contact" className="on-colour bg-accent text-bg wrap section">
       <Reveal>
         <h2 className="font-display leading-[0.95] mb-8" style={{ fontSize: 'clamp(3.2rem, 11vw, 13rem)' }}>
           Let's work <em>together</em>

@@ -1,5 +1,6 @@
 import { MotionConfig } from 'framer-motion'
 import CursorField from './components/CursorField'
+import Intro from './components/Intro'
 import Nav from './components/Nav'
 import Hero from './components/Hero'
 import Projects from './components/Projects'
@@ -12,17 +13,19 @@ import Footer from './components/Footer'
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
-      <CursorField />
-      <Nav />
-      <main>
-        <Hero />
-        <Projects />
-        <Experience />
-        <Skills />
-        <About />
-        <Contact />
-      </main>
-      <Footer />
+      <Intro>
+        <CursorField />
+        <Nav />
+        <main>
+          <Hero />
+          <Projects />
+          <Experience />
+          <Skills />
+          <About />
+          <Contact />
+        </main>
+        <Footer />
+      </Intro>
     </MotionConfig>
   )
 }

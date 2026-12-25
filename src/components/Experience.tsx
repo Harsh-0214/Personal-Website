@@ -22,10 +22,10 @@ export default function Experience() {
           <article className="grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-x-16 gap-y-5 border-t border-line py-8 md:py-11">
             <div>
               <h3 className="font-display text-[1.6rem] md:text-[2.2rem] leading-tight">{exp.company}</h3>
-              <p className="text-hot font-semibold text-[1.05rem] mt-1.5">{exp.role}</p>
+              <p className="text-accent font-semibold text-[1.05rem] mt-1.5">{exp.role}</p>
               <p className="text-mid text-[0.95rem] mt-1.5">{exp.period}, {exp.location}</p>
             </div>
-            <ul className="space-y-3 text-mid leading-relaxed list-disc pl-5 marker:text-sky max-w-[46em]">
+            <ul className="space-y-3 text-mid leading-relaxed list-disc pl-5 marker:text-gold max-w-[46em]">
               {exp.bullets.map(b => <li key={b}><BulletText text={b} /></li>)}
             </ul>
           </article>

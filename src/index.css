@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Three colours: navy (with its tints), hot orange, light blue.
+/* Three colours: navy (with its tints), light blue, gold.
    Bare RGB channels so Tailwind opacity modifiers work. */
 :root {
   --c-bg:      13 19 33;     /* #0D1321 */
@@ -10,8 +10,8 @@
   --c-line:    44 57 84;     /* #2C3954 */
   --c-ink:     240 244 250;  /* #F0F4FA */
   --c-mid:     168 180 202;  /* #A8B4CA */
-  --c-hot:     255 107 53;   /* #FF6B35 */
-  --c-sky:     126 200 255;  /* #7EC8FF */
+  --c-accent:     126 200 255;  /* #7EC8FF, main accent */
+  --c-gold:    255 209 102;  /* #FFD166, details */
   color-scheme: dark;
 }
 
@@ -30,8 +30,8 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-::selection { background: rgb(var(--c-hot)); color: rgb(var(--c-bg)); }
-:focus-visible { outline: 2px solid rgb(var(--c-sky)); outline-offset: 4px; }
+::selection { background: rgb(var(--c-accent)); color: rgb(var(--c-bg)); }
+:focus-visible { outline: 2px solid rgb(var(--c-gold)); outline-offset: 4px; }
 .on-colour :focus-visible { outline-color: rgb(var(--c-bg)); }
 
 @layer components {
@@ -55,19 +55,19 @@ body {
     font-weight: 600;
     transition: background-color 0.2s, color 0.2s, border-color 0.2s;
   }
-  .btn-hot { background: rgb(var(--c-hot)); color: rgb(var(--c-bg)); }
-  .btn-hot:hover { background: rgb(var(--c-sky)); }
+  .btn-accent { background: rgb(var(--c-accent)); color: rgb(var(--c-bg)); }
+  .btn-accent:hover { background: rgb(var(--c-gold)); }
   .btn-line { border: 1px solid rgb(var(--c-mid) / 0.5); background: rgb(var(--c-bg)); }
-  .btn-line:hover { border-color: rgb(var(--c-sky)); color: rgb(var(--c-sky)); }
+  .btn-line:hover { border-color: rgb(var(--c-gold)); color: rgb(var(--c-gold)); }
 
   .link {
     text-decoration: underline;
-    text-decoration-color: rgb(var(--c-hot));
+    text-decoration-color: rgb(var(--c-accent));
     text-decoration-thickness: 2px;
     text-underline-offset: 5px;
     transition: color 0.2s;
   }
-  .link:hover { color: rgb(var(--c-sky)); }
+  .link:hover { color: rgb(var(--c-gold)); }
 
   /* Card whose edge lights up nearest the pointer (--mx/--my set in CursorField) */
   .spot {
@@ -82,7 +82,7 @@ body {
     inset: 0;
     border-radius: inherit;
     padding: 2px;
-    background: radial-gradient(24rem circle at var(--mx, 50%) var(--my, 50%), rgb(var(--c-hot)), rgb(var(--c-sky)) 45%, transparent 75%);
+    background: radial-gradient(24rem circle at var(--mx, 50%) var(--my, 50%), rgb(var(--c-accent)), rgb(var(--c-gold)) 45%, transparent 75%);
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
     -webkit-mask-composite: xor;
     mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
