@@ -1,49 +1,28 @@
-import { useState, useEffect } from 'react'
-import { AnimatePresence } from 'framer-motion'
-import { ThemeProvider } from './context/ThemeContext'
-import Loader from './components/Loader'
-import Cursor from './components/Cursor'
+import { MotionConfig } from 'framer-motion'
+import CursorField from './components/CursorField'
 import Nav from './components/Nav'
 import Hero from './components/Hero'
-import About from './components/About'
+import Projects from './components/Projects'
 import Experience from './components/Experience'
 import Skills from './components/Skills'
-import Projects from './components/Projects'
+import About from './components/About'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 
 export default function App() {
-  const [loading, setLoading] = useState(true)
-
-  useEffect(() => {
-    const timer = setTimeout(() => setLoading(false), 1800)
-    return () => clearTimeout(timer)
-  }, [])
-
   return (
-    <ThemeProvider>
-      {/* Paper grain texture */}
-      <div className="grain" aria-hidden="true" />
-
-      <AnimatePresence mode="wait">
-        {loading && <Loader key="loader" />}
-      </AnimatePresence>
-
-      {!loading && (
-        <>
-          <Cursor />
-          <Nav />
-          <main>
-            <Hero />
-            <About />
-            <Experience />
-            <Skills />
-            <Projects />
-            <Contact />
-          </main>
-          <Footer />
-        </>
-      )}
-    </ThemeProvider>
+    <MotionConfig reducedMotion="user">
+      <CursorField />
+      <Nav />
+      <main>
+        <Hero />
+        <Projects />
+        <Experience />
+        <Skills />
+        <About />
+        <Contact />
+      </main>
+      <Footer />
+    </MotionConfig>
   )
 }
