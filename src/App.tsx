@@ -3,6 +3,7 @@ import CursorField from './components/CursorField'
 import Intro from './components/Intro'
 import Nav from './components/Nav'
 import Hero from './components/Hero'
+import Now from './components/Now'
 import Projects from './components/Projects'
 import Experience from './components/Experience'
 import Skills from './components/Skills'
@@ -18,6 +19,7 @@ export default function App() {
         <Nav />
         <main>
           <Hero />
+          <Now />
           <Projects />
           <Experience />
           <Skills />
