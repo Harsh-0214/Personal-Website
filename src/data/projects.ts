@@ -60,14 +60,15 @@ export const mainProjects: Project[] = [
   {
     title: 'Affordly',
     image: affordly,
-    description: 'Money app for people in Canada that answers plain questions, like "Can I afford this?" and "How far away is a house?", from your own bank statements.',
+    description: 'Personal finance tracker for Canada that turns your bank statements into a month-by-month picture and answers questions like "Can I afford this?"',
     points: [
-      'Reads PDF statements inside the browser, so the file never reaches the server',
-      'Every figure comes from tested Python; the optional AI only rewords answers and never supplies a number',
+      'Reads PDF statements and investment screenshots inside the browser, so the files never reach the server',
+      'Tested Python does the maths; the optional Ask Affordly AI picks which calculation to run, and its figures are checked before you see them',
       'GitHub Actions runs type checks, PostgreSQL integration tests and Playwright browser tests',
     ],
     stack: ['Python', 'FastAPI', 'Next.js', 'TypeScript', 'PostgreSQL', 'Docker', 'Anthropic API'],
     github: repo('Affordly'),
+    demo: 'https://affordly-eight.vercel.app',
   },
   {
     title: 'RepWise',
